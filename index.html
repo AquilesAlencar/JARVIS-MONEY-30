@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="JARVIS 2.0 — Central pessoal de comando">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>JARVIS 2.0 | Central de Comando</title>
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="JARVIS início"><span class="brand-mark">J</span><span><b>J.A.R.V.I.S.</b><small>PERSONAL COMMAND SYSTEM</small></span></a>
+    <div class="top-actions"><span class="status"><i></i> SISTEMA ONLINE</span><button class="icon-btn" id="themeBtn" aria-label="Alternar brilho">◐</button></div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy"><p class="eyebrow">CENTRAL DE COMANDO <span>•</span> V 2.0</p>
+        <h1>Bom dia,<br><em>senhor Aquiles.</em></h1>
+        <p class="sub">Todos os sistemas prontos. Qual será a próxima operação?</p>
+        <div class="hero-meta"><span class="pulse"></span> NÚCLEO OPERACIONAL <b>ATIVO</b><span class="meta-line"></span><span id="clock">--:--:--</span></div>
+      </div>
+      <div class="core-wrap"><div class="core-ring ring-1"></div><div class="core-ring ring-2"></div><div class="core-ring ring-3"></div><div class="core"><span>J</span><small>AI CORE</small></div><div class="orbit-dot"></div></div>
+    </section>
+    <section class="section-head"><div><p class="eyebrow">VISÃO GERAL</p><h2>Painel de operações</h2></div><span class="live-label">LIVE MONITOR</span></section>
+    <section class="metrics">
+      <article class="metric"><span class="metric-icon">⌁</span><small>PROJETOS</small><strong>06</strong><span class="metric-foot">Em acompanhamento</span></article>
+      <article class="metric"><span class="metric-icon">◷</span><small>TAREFAS HOJE</small><strong>03</strong><span class="metric-foot">Agenda pessoal</span></article>
+      <article class="metric"><span class="metric-icon">⌘</span><small>FERRAMENTAS</small><strong>08</strong><span class="metric-foot">Recursos disponíveis</span></article>
+    </section>
+    <section class="section-head"><div><p class="eyebrow">ACESSO RÁPIDO</p><h2>Módulos do sistema</h2></div></section>
+    <section class="modules">
+      <button class="module" data-module="Projetos"><span class="module-icon">▦</span><span><b>Projetos</b><small>Organize suas iniciativas</small></span><span class="arrow">↗</span></button>
+      <button class="module" data-module="Agenda"><span class="module-icon">◷</span><span><b>Agenda</b><small>Rotina e compromissos</small></span><span class="arrow">↗</span></button>
+      <button class="module" data-module="Laboratório"><span class="module-icon">⌘</span><span><b>Laboratório</b><small>Sites, apps e programação</small></span><span class="arrow">↗</span></button>
+      <button class="module" data-module="Automações"><span class="module-icon">⤳</span><span><b>Automações</b><small>Fluxos e integrações</small></span><span class="arrow">↗</span></button>
+      <button class="module" data-module="Arquivos"><span class="module-icon">▤</span><span><b>Arquivos</b><small>Documentos e referências</small></span><span class="arrow">↗</span></button>
+      <button class="module" data-module="Configurações"><span class="module-icon">⚙</span><span><b>Configurações</b><small>Preferências do sistema</small></span><span class="arrow">↗</span></button>
+    </section>
+    <section class="command-panel">
+      <div class="command-title"><div><p class="eyebrow">INTERFACE DE COMANDO</p><h2>Fale com o JARVIS</h2></div><span class="command-orb">✳</span></div>
+      <p class="sub">Digite uma instrução. O painel prepara o comando para você enviar ao ChatGPT.</p>
+      <form id="commandForm"><label class="sr-only" for="command">Seu comando</label><input id="command" autocomplete="off" placeholder="Ex.: Organize meus projetos desta semana..." required><button type="submit">ENVIAR <span>↗</span></button></form>
+      <div class="suggestions"><button type="button" data-prompt="Faça um diagnóstico dos meus projetos.">Diagnóstico</button><button type="button" data-prompt="Organize minha agenda de hoje.">Organizar agenda</button><button type="button" data-prompt="Ajude-me a planejar um novo aplicativo.">Novo aplicativo</button></div>
+      <p class="notice" id="notice" aria-live="polite">Os comandos são preparados aqui; a execução acontece na conversa do ChatGPT.</p>
+    </section>
+    <footer><span>JARVIS 2.0 <i>•</i> PERSONAL SYSTEM</span><span>INTERFACE DEMONSTRATIVA</span></footer>
+  </main>
+  <nav class="mobile-nav" aria-label="Navegação principal"><a class="active" href="#top">⌂<small>Início</small></a><a href="#modules">▦<small>Módulos</small></a><a href="#commandForm">✳<small>Comando</small></a></nav>
+  <script src="app.js"></script>
+</body></html>
