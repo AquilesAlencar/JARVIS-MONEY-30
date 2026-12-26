@@ -1,1 +1,69 @@
-
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="JARVIS MONEY 30 — painel de acompanhamento da meta de R$ 300 em 30 dias.">
+<title>JARVIS MONEY 30</title>
+<style>
+:root{color-scheme:dark;--line:#22344d;--text:#edf4ff;--muted:#9aacc4;--cyan:#57d8e8;--green:#62dfa0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#142b45 0,#07111f 55%);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{max-width:1050px;margin:auto;padding:24px 16px 56px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}.brand{display:flex;gap:12px;align-items:center}.mark{width:46px;height:46px;border:1px solid var(--cyan);border-radius:14px;display:grid;place-items:center;color:var(--cyan);font-weight:800;font-size:24px}.brand b{letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:3px}.status{color:var(--green);font-size:12px;border:1px solid #62dfa055;padding:8px 12px;border-radius:99px}
+h1{font-size:clamp(28px,5vw,44px);margin:0 0 8px}h1 span{color:var(--cyan)}.lead{color:var(--muted);margin:0 0 24px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:linear-gradient(145deg,#14243aee,#0d1929ee);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 12px 35px #0003}.wide{grid-column:span 12}.half{grid-column:span 6}.label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1.3px}.big{font-size:clamp(30px,5vw,42px);font-weight:750;margin:7px 0}.cyan{color:var(--cyan)}.green{color:var(--green)}.muted{color:var(--muted)}.bar{height:12px;background:#26364b;border-radius:20px;overflow:hidden;margin:14px 0 8px}.fill{height:100%;width:0;background:linear-gradient(90deg,#39a9cf,var(--green));border-radius:20px;transition:width .25s}.row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}h2{font-size:18px;margin:0 0 14px}form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input,select,button{font:inherit;border-radius:11px;padding:12px;border:1px solid var(--line);background:#091626;color:var(--text);min-width:0}input:focus,select:focus{outline:2px solid #57d8e866}button{background:#12354a;border-color:#28627a;cursor:pointer;font-weight:650}button:hover{filter:brightness(1.15)}button.secondary{background:#18263a;border-color:var(--line)}.full{grid-column:1/-1}.table{width:100%;border-collapse:collapse;font-size:14px}.table th,.table td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line)}.table th{color:var(--muted);font-size:11px;text-transform:uppercase}.empty{color:var(--muted);padding:16px 0}.tasks{display:grid;gap:12px}.task{display:flex;gap:10px;align-items:flex-start;color:#dbe7f7}.task input{margin-top:4px;accent-color:#57d8e8}.task.done span{text-decoration:line-through;color:var(--muted)}.hint{font-size:12px;color:var(--muted);line-height:1.5}.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
+@media(max-width:680px){.half{grid-column:span 12}form{grid-template-columns:1fr}.wrap{padding:18px 12px 40px}.card{padding:16px}}
+</style>
+</head>
+<body><div class="wrap">
+<header class="top"><div class="brand"><div class="mark">J</div><div><b>J.A.R.V.I.S.</b><small>MONEY 30 • CENTRAL DE RESULTADOS</small></div></div><div class="status">● PAINEL LOCAL ATIVO</div></header>
+<h1>Operação <span>R$ 300</span></h1><p class="lead">Acompanhe receitas reais, tarefas e progresso durante 30 dias. Nenhuma venda é contabilizada automaticamente.</p>
+<section class="grid">
+<div class="card half"><div class="label">Meta total</div><div class="big">R$ 300,00</div><div class="muted">Prazo de acompanhamento: 30 dias</div></div>
+<div class="card half"><div class="label">Receita registrada</div><div class="big green" id="total">R$ 0,00</div><div class="muted" id="remaining">Faltam R$ 300,00</div></div>
+<div class="card wide"><div class="row"><div class="label">Progresso da meta</div><b class="cyan" id="percent">0%</b></div><div class="bar"><div class="fill" id="fill"></div></div><div class="row muted"><span>R$ 0,00</span><span>R$ 300,00</span></div></div>
+<div class="card half"><h2>Registrar receita</h2><form id="incomeForm"><input id="amount" type="number" min="0.01" step="0.01" placeholder="Valor recebido (R$)" required><select id="kind"><option>Serviço digital</option><option>Comissão de afiliado</option><option>Venda de produto</option><option>Outro</option></select><input id="note" class="full" maxlength="80" placeholder="Descrição (opcional)"><button class="full" type="submit">Adicionar receita recebida</button></form><p class="hint">Registre somente dinheiro que realmente entrou. O painel salva os dados neste navegador.</p></div>
+<div class="card half"><h2>Plano de ação</h2><div class="tasks" id="tasks">
+<label class="task"><input type="checkbox"><span>Escolher uma oferta ou serviço simples para divulgar.</span></label>
+<label class="task"><input type="checkbox"><span>Preparar uma publicação clara com preço e benefício.</span></label>
+<label class="task"><input type="checkbox"><span>Divulgar em canais permitidos, sem spam.</span></label>
+<label class="task"><input type="checkbox"><span>Responder interessados e registrar cada venda concluída.</span></label>
+<label class="task"><input type="checkbox"><span>Revisar resultados e planejar o próximo dia.</span></label>
+</div></div>
+<div class="card wide"><div class="row"><h2>Histórico de receitas</h2><button class="secondary" id="csv" type="button">Exportar CSV</button></div><div id="history" class="empty">Nenhuma receita registrada ainda.</div></div>
+</section><p class="foot">JARVIS MONEY 30 • Dados armazenados localmente neste navegador • Painel de controle, não serviço financeiro.</p>
+</div>
+<script>
+const KEY='jarvis-money-30-data-v1';let entries=[];
+try{entries=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(entries))entries=[]}catch(e){entries=[]}
+const money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function save(){localStorage.setItem(KEY,JSON.stringify(entries));render()}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ const total=entries.reduce((s,x)=>s+x.amount,0),p=Math.min(100,total/300*100);
+ document.getElementById('total').textContent=money(total);
+ document.getElementById('remaining').textContent=total>=300?'Meta alcançada!':'Faltam '+money(300-total);
+ document.getElementById('percent').textContent=p.toFixed(1).replace('.',',')+'%';
+ document.getElementById('fill').style.width=p+'%';
+ const h=document.getElementById('history');
+ if(!entries.length){h.className='empty';h.textContent='Nenhuma receita registrada ainda.';return}
+ h.className='';
+ h.innerHTML='<table class="table"><thead><tr><th>Data</th><th>Tipo / descrição</th><th>Valor</th></tr></thead><tbody>'+entries.slice().reverse().map(x=>'<tr><td>'+new Date(x.date).toLocaleDateString('pt-BR')+'</td><td>'+escapeHtml(x.kind+(x.note?' • '+x.note:''))+'</td><td class="green">'+money(x.amount)+'</td></tr>').join('')+'</tbody></table>';
+}
+document.getElementById('incomeForm').addEventListener('submit',e=>{
+ e.preventDefault();const amount=Number(document.getElementById('amount').value);
+ if(!Number.isFinite(amount)||amount<=0)return;
+ entries.push({amount,kind:document.getElementById('kind').value,note:document.getElementById('note').value.trim(),date:new Date().toISOString()});
+ e.target.reset();save();
+});
+document.querySelectorAll('#tasks input').forEach((c,i)=>{
+ c.checked=localStorage.getItem('jmoney-task-'+i)==='1';c.closest('.task').classList.toggle('done',c.checked);
+ c.addEventListener('change',()=>{localStorage.setItem('jmoney-task-'+i,c.checked?'1':'0');c.closest('.task').classList.toggle('done',c.checked)});
+});
+document.getElementById('csv').addEventListener('click',()=>{
+ const rows=[['Data','Tipo','Descrição','Valor'],...entries.map(x=>[new Date(x.date).toLocaleDateString('pt-BR'),x.kind,x.note,x.amount.toFixed(2).replace('.',',')])];
+ const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='jarvis-money-30.csv';a.click();URL.revokeObjectURL(a.href);
+});
+render();
+</script></body></html>
